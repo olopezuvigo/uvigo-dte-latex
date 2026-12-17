@@ -1,0 +1,325 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dte}[2026/12/16 v0.1.0 Modelos DTE - Universidade de Vigo]
+%% Copyright (c) 2026 Óscar López. Licenza MIT (ver LICENSE).
+
+\newif\ifdte@corporate
+\newif\ifdte@biblatex
+\dte@biblatextrue
+\def\dte@lang{gl}\def\dte@babel{galician}
+\DeclareOption{galego}{\def\dte@lang{gl}\def\dte@babel{galician}}
+\DeclareOption{espanol}{\def\dte@lang{es}\def\dte@babel{spanish}}
+\DeclareOption{english}{\def\dte@lang{en}\def\dte@babel{british}}
+\DeclareOption{corporatefont}{\dte@corporatetrue}
+\DeclareOption{nobiblatex}{\dte@biblatexfalse}
+\ProcessOptions\relax
+
+%% Tipografia e matematicas (amsmath sempre antes ca newtxmath)
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath}
+\newcommand*\dte@loadfree{%
+  \RequirePackage[lf]{Baskervaldx}%
+  \RequirePackage[baskervaldx,bigdelims,vvarbb]{newtxmath}}
+\ifdte@corporate
+  \IfFileExists{dte-corporatefont.sty}%
+    {\RequirePackage{dte-corporatefont}}%
+    {\PackageWarning{dte}{Opcion corporatefont sen dte-corporatefont.sty: usase Baskervaldx}\dte@loadfree}
+\else
+  \dte@loadfree
+\fi
+
+%% Idioma e paquetes comuns
+\RequirePackage[\dte@babel]{babel}
+\RequirePackage[autostyle]{csquotes}
+\RequirePackage{microtype}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}
+\RequirePackage{siunitx}
+\RequirePackage{xkeyval}
+\graphicspath{{./}{assets/}{../../assets/}}
+
+%% Cores corporativas (Manual de identidade, 2.1.7.2, pax. 41: Campus de Vigo)
+\definecolor{dtecolor}{HTML}{00B2E3}
+
+%% Datos configurables mediante \dtesetup{...}
+\def\dte@deptname{}\def\dte@centre{}\def\dte@address{}\def\dte@postcode{}
+\def\dte@city{}\def\dte@country{}\def\dte@phone{}\def\dte@email{}
+\def\dte@web{}\def\dte@place{}
+\define@key{dte}{deptname}{\def\dte@deptname{#1}}
+\define@key{dte}{centre}{\def\dte@centre{#1}}
+\define@key{dte}{address}{\def\dte@address{#1}}
+\define@key{dte}{postcode}{\def\dte@postcode{#1}}
+\define@key{dte}{city}{\def\dte@city{#1}}
+\define@key{dte}{country}{\def\dte@country{#1}}
+\define@key{dte}{phone}{\def\dte@phone{#1}}
+\define@key{dte}{email}{\def\dte@email{#1}}
+\define@key{dte}{web}{\def\dte@web{#1}}
+\define@key{dte}{place}{\def\dte@place{#1}}
+\newcommand*\dtesetup[1]{\setkeys{dte}{#1}}
+
+%% Valores por defecto segundo o idioma escollido
+\dtesetup{
+  postcode = {36310},
+  city     = {Vigo},
+  phone    = {986 813 583},
+  email    = {dept11@uvigo.es},
+  web      = {uvigo.gal},
+  place    = {Vigo},
+}
+
+\ifx\dte@lang\@empty\fi
+\def\dte@tmp@gl{gl}\def\dte@tmp@es{es}\def\dte@tmp@en{en}
+
+\ifx\dte@lang\dte@tmp@gl
+  \dtesetup{
+    deptname = {Departamento de Tecnoloxía Electrónica},
+    centre   = {Escola de Enxeñaría Industrial -- Sede Campus},
+    address  = {Campus Universitario Lagoas-Marcosende},
+    country  = {España},
+  }
+  \def\dte@l@subject{Asunto}
+  \def\dte@l@ref{Referencia}
+  \def\dte@l@date{Data}
+  \def\dte@l@tel{Tel.:}
+  \sisetup{output-decimal-marker={,}}
+  \addto\captionsgalician{%
+    \def\tablename{Táboa}\def\listtablename{Índice de táboas}%
+    \def\enclname{Anexos}\def\ccname{Copia a}%
+    \def\chapterautorefname{Capítulo}\def\sectionautorefname{Sección}%
+    \def\subsectionautorefname{Subsección}\def\subsubsectionautorefname{Subsección}%
+    \def\figureautorefname{Figura}\def\tableautorefname{Táboa}%
+    \def\equationautorefname{Ecuación}\def\appendixautorefname{Apéndice}}
+\fi
+
+\ifx\dte@lang\dte@tmp@es
+  \dtesetup{
+    deptname = {Departamento de Tecnología Electrónica},
+    centre   = {Escuela de Ingeniería Industrial -- Sede Campus},
+    address  = {Campus Universitario Lagoas-Marcosende},
+    country  = {España},
+  }
+  \def\dte@l@subject{Asunto}
+  \def\dte@l@ref{Referencia}
+  \def\dte@l@date{Fecha}
+  \def\dte@l@tel{Tel.:}
+  \sisetup{output-decimal-marker={,}}
+  \addto\captionsspanish{%
+    \def\tablename{Tabla}\def\listtablename{Índice de tablas}%
+    \def\enclname{Anexos}\def\ccname{Copia a}%
+    \def\chapterautorefname{Capítulo}\def\sectionautorefname{Sección}%
+    \def\subsectionautorefname{Subsección}\def\subsubsectionautorefname{Subsección}%
+    \def\figureautorefname{Figura}\def\tableautorefname{Tabla}%
+    \def\equationautorefname{Ecuación}\def\appendixautorefname{Apéndice}}
+\fi
+
+\ifx\dte@lang\dte@tmp@en
+  \dtesetup{
+    deptname = {Department of Electronic Technology},
+    centre   = {School of Industrial Engineering -- Campus Site},
+    address  = {Campus Universitario Lagoas-Marcosende},
+    country  = {Spain},
+  }
+  \def\dte@l@subject{Subject}
+  \def\dte@l@ref{Reference}
+  \def\dte@l@date{Date}
+  \def\dte@l@tel{Tel.:}
+  \sisetup{output-decimal-marker={.}}
+  \addto\captionsbritish{%
+    \def\enclname{Enclosures}\def\ccname{Copy to}%
+    \def\chapterautorefname{Chapter}\def\sectionautorefname{Section}%
+    \def\subsectionautorefname{Subsection}\def\subsubsectionautorefname{Subsection}%
+    \def\figureautorefname{Figure}\def\tableautorefname{Table}%
+    \def\equationautorefname{Equation}\def\appendixautorefname{Appendix}}
+\fi
+
+%% Ficheiro de configuracion local opcional
+\InputIfFileExists{dte-config.def}{}{}
+
+%% Logotipo (65 x 9 mm segundo o manual 3.1.1, pax. 106; sen modificar)
+\def\dte@logopath{}
+\newcommand*\dte@findlogo{%
+  \IfFileExists{Logo_uvigo.pdf}{\def\dte@logopath{Logo_uvigo.pdf}}{%
+    \IfFileExists{assets/Logo_uvigo.pdf}{\def\dte@logopath{assets/Logo_uvigo.pdf}}{%
+      \IfFileExists{../../assets/Logo_uvigo.pdf}{\def\dte@logopath{../../assets/Logo_uvigo.pdf}}{%
+        \def\dte@logopath{}}}}}
+\dte@findlogo
+\newcommand*\dte@logo{%
+  \ifx\dte@logopath\@empty
+    \framebox[65mm][c]{\rule[-2.5mm]{0pt}{9mm}\ttfamily LOGO UVIGO}%
+  \else
+    \includegraphics[width=65mm]{\dte@logopath}%
+  \fi}
+\AtBeginDocument{%
+  \dte@findlogo
+  \ifx\dte@logopath\@empty
+    \PackageWarning{dte}{Non se atopou Logo_uvigo.pdf (ver assets/README.md): usase un marcador}%
+  \fi}
+
+%% Bloques graficos reutilizables segundo o Manual de identidade
+%% 1) Logotipo composto de departamento (2.3.3, paxs. 93 e 99)
+\newcommand*\dte@deptlogo{%
+  \begin{minipage}[t]{65mm}
+    \raggedright
+    {\fontsize{9.5}{11}\selectfont\color{dtecolor}\dte@deptname\par}%
+    \vspace{1mm}%
+    \hrule width 65mm height 0.4pt
+    \vspace{1.2mm}%
+    \dte@logo
+  \end{minipage}}
+
+%% 2) Bloque compacto de datos de contacto (8 pt, negro)
+\newcommand*\dte@contactline{%
+  {\fontsize{8}{10}\selectfont\color{black}\raggedright
+    \dte@centre\ \textperiodcentered\ \dte@address, \dte@postcode\ \dte@city
+    \ifx\dte@phone\@empty\else\ \textperiodcentered\ \dte@l@tel~\dte@phone\fi
+    \ifx\dte@email\@empty\else\ \textperiodcentered\ \dte@email\fi
+    \ifx\dte@web\@empty\else\ \textperiodcentered\ \dte@web\fi\par}}
+
+%% 3) Cabeceira de Folla A4 -- 1.a folla (3.1.1, pax. 106)
+\newcommand*\dte@letterheadfirst{%
+  \begin{minipage}[t]{\linewidth}
+    \hrule width \linewidth height 0.4pt
+    \vspace{1.8mm}%
+    \begin{minipage}[t]{65mm}
+      \vspace{0pt}\dte@logo
+    \end{minipage}\hfill
+    \begin{minipage}[t]{92mm}
+      \vspace{0pt}%
+      \begin{minipage}[t]{30mm}
+        \vspace{0pt}\raggedright\fontsize{11}{12.5}\selectfont\color{dtecolor}\dte@deptname
+      \end{minipage}\hfill
+      \begin{minipage}[t]{33mm}
+        \vspace{0pt}\raggedright\fontsize{8}{9.6}\selectfont\color{black}%
+        \dte@centre\\%
+        \dte@address\\%
+        \dte@postcode\ \dte@city
+        \ifx\dte@country\@empty\else\\\dte@country\fi
+      \end{minipage}\hfill
+      \begin{minipage}[t]{25mm}
+        \vspace{0pt}\raggedright\fontsize{8}{9.6}\selectfont\color{black}%
+        \ifx\dte@phone\@empty\else\dte@l@tel~\dte@phone\\\fi
+        \ifx\dte@web\@empty\else\dte@web\\\fi
+        \ifx\dte@email\@empty\else\dte@email\fi
+      \end{minipage}%
+      \par\vspace{1.8mm}%
+      \hrule width \linewidth height 0.4pt
+    \end{minipage}%
+  \end{minipage}}
+
+%% 4) Cabeceira de Folla A4 -- 2.a folla e seguintes (3.1.1, pax. 106)
+\newcommand*\dte@letterheadnext{%
+  \begin{minipage}[t]{\linewidth}
+    \hrule width \linewidth height 0.4pt
+    \vspace{1.8mm}%
+    \begin{minipage}[t]{65mm}
+      \vspace{0pt}\dte@logo
+    \end{minipage}\hfill
+    \begin{minipage}[t]{92mm}
+      \vspace{0pt}\raggedright\fontsize{11}{12.5}\selectfont\color{dtecolor}\dte@deptname
+    \end{minipage}%
+  \end{minipage}}
+
+%% 5) Pe de Documentos A4 (3.1.13, pax. 126)
+\newcommand*\dte@docfoot{%
+  \begin{minipage}[b]{\linewidth}
+    \hrule width \linewidth height 0.4pt
+    \vspace{1.8mm}%
+    \begin{minipage}[c]{65mm}
+      \dte@logo
+    \end{minipage}\hfill
+    \begin{minipage}[c]{90mm}
+      \raggedleft\fontsize{11}{12.5}\selectfont\color{dtecolor}\dte@deptname
+    \end{minipage}%
+  \end{minipage}}
+
+%% Macros de metadatos de usuario
+\newcommand*\dte@subtitle{}
+\newcommand*\dtesubtitle[1]{\def\dte@subtitle{#1}}
+\newcommand*\dte@shorttitle{}
+\newcommand*\dteshorttitle[1]{\def\dte@shorttitle{#1}}
+\newcommand*\dte@theshorttitle{%
+  \ifx\dte@shorttitle\@empty\@title\else\dte@shorttitle\fi}
+
+%% Comportamento especifico segundo a clase KOMA-Script cargada
+\@ifclassloaded{scrlttr2}{%
+  \RequirePackage[a4paper,left=25mm,right=25mm,top=34mm,bottom=24mm,%
+    headheight=16mm,headsep=6mm,footskip=12mm]{geometry}
+  \KOMAoptions{parskip=half,subject=titled,backaddress=false,%
+    fromalign=false,foldmarks=false}
+  \RequirePackage{scrlayer-scrpage}
+  \setkomafont{pageheadfoot}{\normalfont}
+  \clearpairofpagestyles
+  \chead{\dte@letterheadnext}
+  \cfoot*{\pagemark}
+  \pagestyle{scrheadings}
+  \setplength{firstheadvpos}{12mm}
+  \setplength{firstheadwidth}{\textwidth}
+  \setplength{toaddrvpos}{46mm}
+  \setplength{toaddrhpos}{25mm}
+  \setplength{refvpos}{84mm}
+  \setkomavar{firsthead}{\dte@letterheadfirst}
+  \setkomavar{firstfoot}{}
+  \setkomavar{fromname}{\dte@deptname}
+  \setkomavar{date}[\dte@l@date]{\dte@place, \today}
+  \newcommand*\dtesubject[1]{\setkomavar{subject}[\dte@l@subject:\ ]{#1}}
+  \newcommand*\dtereference[1]{\setkomavar{myref}[\dte@l@ref]{#1}}
+  %% \dtesignature[espazo]{Nome\\Cargo}: deixa espazo para sinatura manual ou dixital
+  \newcommand*\dtesignature[2][18mm]{\setkomavar{signature}{\rule{0pt}{#1}\\#2}}
+}{}
+
+\@ifclassloaded{scrartcl}{%
+  \RequirePackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=32mm,%
+    headheight=14pt,headsep=8mm,footskip=20mm]{geometry}
+  \setkomafont{disposition}{\normalfont\bfseries}
+  \RequirePackage{scrlayer-scrpage}
+  \setkomafont{pageheadfoot}{\normalfont}
+  \setlength{\footheight}{50pt}
+  \clearpairofpagestyles
+  \ohead{\fontsize{8}{10}\selectfont\pagemark}
+  \cfoot*{\dte@docfoot}
+  \pagestyle{scrheadings}
+  \renewcommand*\maketitle{%
+    \thispagestyle{plain.scrheadings}%
+    \noindent{\raggedright\fontsize{16}{19}\selectfont\bfseries\@title\par}%
+    \ifx\dte@subtitle\@empty\else
+      \smallskip{\raggedright\color{dtecolor}\dte@subtitle\par}%
+    \fi
+    \medskip\noindent\@author\hfill\@date\par\bigskip}
+}{}
+
+\@ifclassloaded{scrreprt}{%
+  \RequirePackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=26mm,%
+    headheight=14pt,headsep=8mm,footskip=14mm]{geometry}
+  \setkomafont{disposition}{\normalfont\bfseries}
+  \RequirePackage{scrlayer-scrpage}
+  \setkomafont{pageheadfoot}{\normalfont}
+  \clearpairofpagestyles
+  \ihead{\fontsize{8}{10}\selectfont\color{dtecolor}\dte@deptname}
+  \ohead{\fontsize{8}{10}\selectfont\dte@theshorttitle}
+  \cfoot*{\pagemark}
+  \pagestyle{scrheadings}
+  \renewcommand*\maketitle{%
+    \begin{titlepage}
+      \noindent\dte@deptlogo\par
+      \vspace*{32mm}
+      {\raggedright\fontsize{22}{26}\selectfont\bfseries\@title\par}
+      \ifx\dte@subtitle\@empty\else
+        \vskip4mm{\raggedright\fontsize{14}{17}\selectfont\color{dtecolor}\dte@subtitle\par}%
+      \fi
+      \vskip15mm
+      {\large\@author\par}\vskip2mm{\large\@date\par}
+      \vfill
+      \noindent\dte@contactline
+    \end{titlepage}}
+}{}
+
+%% Bibliografia en informes (antes ca hyperref)
+\ifdte@biblatex
+  \@ifclassloaded{scrartcl}{\RequirePackage[backend=biber,style=ieee]{biblatex}}{}
+  \@ifclassloaded{scrreprt}{\RequirePackage[backend=biber,style=ieee]{biblatex}}{}
+\fi
+
+%% Hiperligazons (ultimo paquete)
+\RequirePackage[hidelinks,pdfusetitle]{hyperref}
+\endinput

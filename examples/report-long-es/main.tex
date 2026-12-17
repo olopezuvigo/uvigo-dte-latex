@@ -1,0 +1,54 @@
+\documentclass[a4paper,fontsize=10.5pt]{scrreprt}
+\usepackage[espanol]{dte}
+\addbibresource{../refs.bib}
+
+\title{Informe técnico de ejemplo}
+\dtesubtitle{Departamento de Tecnología Electrónica}
+\author{Nombre Apellidos}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Este documento muestra la estructura del modelo de informe largo.
+\end{abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter{Introducción}
+El convertidor opera con una tensión de entrada de \qty{400}{\volt}, con una eficiencia nominal del \qty{96.5}{\percent} definida como
+\begin{equation}
+\eta = \frac{P_\mathrm{o}}{P_\mathrm{i}}
+\label{eq:eta}
+\end{equation}
+
+\chapter{Resultados}
+La tabla y la figura muestran los resultados principales; véase también \cite{erickson2020,lamport1994}. Ref.: \autoref{tab:p}, \autoref{fig:f}, \autoref{eq:eta}.
+\begin{table}[ht]
+\centering
+\caption{Parámetros del ensayo.}
+\label{tab:p}
+\begin{tabular}{lr}
+\toprule
+Parámetro & Valor \\
+\midrule
+Tensión de entrada & \qty{400}{\volt} \\
+Potencia & \qty{5}{\kilo\watt} \\
+Eficiencia & \qty{96.5}{\percent} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht]
+\centering
+\framebox[0.6\linewidth]{\rule{0pt}{35mm}}
+\caption{Espacio reservado para una figura.}
+\label{fig:f}
+\end{figure}
+
+\appendix
+\chapter{Anexo}
+Este anexo recoge información complementaria sobre las condiciones de medida y la instrumentación empleada.
+
+\printbibliography
+\end{document}

@@ -1,0 +1,17 @@
+name: Proposta de mellora
+description: Suxire unha nova funcionalidade, axuste de deseño ou mellora na documentación.
+title: "[Mellora]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Que mellora propós?
+      description: Describe o cambio ou funcionalidade desexada e o caso de uso.
+    validations:
+      required: true
+  - type: textarea
+    id: manual_ref
+    attributes:
+      label: Referencia ao manual da UVigo (se aplica)
+      description: Indica o apartado ou páxina do Manual de identidade corporativa gráfica se afecta ao deseño.

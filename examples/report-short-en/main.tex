@@ -1,0 +1,44 @@
+\documentclass[a4paper,fontsize=10.5pt]{scrartcl}
+\usepackage[english]{dte}
+\addbibresource{../refs.bib}
+
+\title{Example technical report}
+\dtesubtitle{Department of Electronic Technology}
+\author{Name Surname}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+The converter operates with an input voltage of \qty{400}{\volt}, with a nominal efficiency of \qty{96.5}{\percent} defined as
+\begin{equation}
+\eta = \frac{P_\mathrm{o}}{P_\mathrm{i}}
+\label{eq:eta}
+\end{equation}
+
+\section{Results}
+The table and the figure show the main results; see also \cite{erickson2020,lamport1994}. Ref.: \autoref{tab:p}, \autoref{fig:f}, \autoref{eq:eta}.
+\begin{table}[ht]
+\centering
+\caption{Test parameters.}
+\label{tab:p}
+\begin{tabular}{lr}
+\toprule
+Parameter & Value \\
+\midrule
+Input voltage & \qty{400}{\volt} \\
+Power & \qty{5}{\kilo\watt} \\
+Efficiency & \qty{96.5}{\percent} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht]
+\centering
+\framebox[0.6\linewidth]{\rule{0pt}{35mm}}
+\caption{Placeholder for a figure.}
+\label{fig:f}
+\end{figure}
+
+\printbibliography
+\end{document}

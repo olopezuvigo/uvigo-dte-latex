@@ -1,0 +1,45 @@
+name: Informe de erro
+description: Comunica un fallo de compilación, maquetación ou normativa nos modelos.
+title: "[Erro]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrición do erro
+      description: Explica con claridade que ocorre e que esperabas que ocorrese.
+    validations:
+      required: true
+  - type: dropdown
+    id: document_type
+    attributes:
+      label: Tipo de documento
+      options:
+        - Carta (scrlttr2)
+        - Documento curto (scrartcl)
+        - Informe longo (scrreprt)
+        - Scripts / CI / Documentación
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Opción de idioma
+      options:
+        - galego
+        - espanol
+        - english
+        - Non aplica
+  - type: input
+    id: environment
+    attributes:
+      label: Contorna TeX e sistema operativo
+      placeholder: "Ex.: TeX Live 2025 / MiKTeX 26.5 en Windows 11 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Exemplo mínimo ou rexistro (.log)
+      description: Pega o fragmento de código ou as liñas relevantes do ficheiro .log.
+      render: text

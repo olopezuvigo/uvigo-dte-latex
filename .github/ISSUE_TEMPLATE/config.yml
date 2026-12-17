@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentación e especificación
+    url: https://github.com/olopez/uvigo-dte-latex#readme
+    about: Consulta os requisitos e instrucións de uso antes de abrir un issue.

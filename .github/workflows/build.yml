@@ -1,0 +1,30 @@
+name: Build examples
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [letter-gl, letter-es, letter-en, report-long-gl, report-long-es, report-long-en, report-short-gl, report-short-es, report-short-en]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: examples/${{ matrix.example }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.example }}
+          path: examples/${{ matrix.example }}/main.pdf
